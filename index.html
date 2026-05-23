@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>侯腾宇的个人主页</title>
+    <style>
+        /* 基础环境重置与暗黑渐变背景 */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); 
+            height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* 粒子特效容器铺满底层 */
+        #particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        /* 核心：光影毛玻璃卡片 */
+        .profile-card {
+            position: relative;
+            z-index: 2; /* 浮在动态粒子层之上 */
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px); /* 毛玻璃模糊特效 */
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            color: white;
+            width: 360px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5),
+                        inset 0 0 20px rgba(255, 255, 255, 0.05);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        /* 鼠标悬浮时的动态光影交互 */
+        .profile-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 255, 255, 0.2),
+                        inset 0 0 20px rgba(0, 255, 255, 0.1);
+        }
+
+        /* 头像霓虹光效 */
+        .avatar {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            margin-bottom: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.4); 
+            object-fit: cover;
+        }
+
+        h1 {
+            font-size: 26px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5); /* 文字发光 */
+        }
+
+        p {
+            font-size: 15px;
+            color: #a0c4ff;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        /* 赛博朋克风发光按钮 */
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 30px;
+            background: rgba(0, 255, 255, 0.1);
+            color: #00ffff;
+            text-decoration: none;
+            border: 1px solid #00ffff;
+            font-size: 14px;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+        }
+
+        .btn:hover {
+            background: #00ffff;
+            color: #0f2027;
+            box-shadow: 0 0 20px #00ffff, 0 0 40px #00ffff; /* 按钮强发光 */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 粒子特效画布 -->
+    <div id="particles-js"></div>
+
+    <!-- 个人主页卡片主体 -->
+    <div class="profile-card">
+        <!-- 提示：这里替换为你的真实头像 URL 或本地图片路径 -->
+        <img class="avatar" src="https://avatars.githubusercontent.com/u/9919?s=200&v=4" alt="头像">
+        
+        <h1>侯腾宇</h1>
+        <p>Theoretical Economics & Computer Vision<br>Nankai University</p>
+        
+        <!-- 提示：这里替换为你的真实 GitHub 链接 -->
+        <a href="https://github.com/ziyu-lab" class="btn">进入主页</a>
+    </div>
+
+    <!-- CDN 引入 Particles.js -->
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    
+    <!-- 粒子特效参数配置 -->
+    <script>
+        particlesJS("particles-js", {
+            "particles": {
+                "number": { "value": 80, "density": { "enable": true, "value_area": 800 } },
+                "color": { "value": "#00ffff" }, /* 粒子颜色设为科技青色 */
+                "shape": { "type": "circle" },
+                "opacity": { "value": 0.6, "random": false },
+                "size": { "value": 3, "random": true },
+                "line_linked": {
+                    "enable": true,
+                    "distance": 150,
+                    "color": "#00ffff", /* 连线颜色与粒子一致 */
+                    "opacity": 0.4,
+                    "width": 1
+                },
+                "move": {
+                    "enable": true,
+                    "speed": 2.5,
+                    "direction": "none",
+                    "random": false,
+                    "straight": false,
+                    "out_mode": "out",
+                    "bounce": false
+                }
+            },
+            "interactivity": {
+                "detect_on": "canvas",
+                "events": {
+                    "onhover": { "enable": true, "mode": "grab" }, /* 鼠标悬浮时产生连线抓取效果 */
+                    "onclick": { "enable": true, "mode": "push" }, /* 点击屏幕时增加粒子 */
+                    "resize": true
+                },
+                "modes": {
+                    "grab": { "distance": 180, "line_linked": { "opacity": 0.8 } },
+                    "push": { "particles_nb": 4 }
+                }
+            },
+            "retina_detect": true
+        });
+    </script>
+</body>
+</html>
