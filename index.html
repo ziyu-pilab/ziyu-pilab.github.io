@@ -1,253 +1,714 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TengyuHou</title>
-    <style>
-        /* 全局基础设置：高阶浅色极简风 */
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            background: linear-gradient(135deg, #f5f7fa, #e4e8f0, #f5f7fa);
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            color: #2c3e50;
-            line-height: 1.7;
-            overflow-x: hidden;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>侯腾宇 | Tengyu Hou</title>
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --card: rgba(255, 255, 255, 0.78);
+      --card-strong: rgba(255, 255, 255, 0.92);
+      --text: #182230;
+      --muted: #667085;
+      --light-muted: #98a2b3;
+      --line: rgba(15, 23, 42, 0.08);
+      --blue: #2563eb;
+      --cyan: #0891b2;
+      --purple: #7c3aed;
+      --shadow: 0 24px 70px rgba(29, 41, 57, 0.12);
+      --radius: 24px;
+    }
 
-        /* 粒子特效固定底层 */
-        #particles-js {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            z-index: -1;
-        }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-        /* 核心版心：高透光毛玻璃卡片 */
-        .container {
-            max-width: 880px;
-            margin: 60px auto;
-            padding: 50px;
-            background: rgba(255, 255, 255, 0.65);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.7);
-            border-radius: 24px;
-            box-shadow: 0 20px 50px rgba(103, 118, 142, 0.1), 
-                        inset 0 0 20px rgba(255, 255, 255, 0.4);
-        }
+    html {
+      scroll-behavior: smooth;
+    }
 
-        /* 顶部布局 */
-        .header-section {
-            display: flex;
-            align-items: center;
-            gap: 45px;
-            margin-bottom: 40px;
-            padding-bottom: 35px;
-            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-        }
+    body {
+      min-height: 100vh;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(37, 99, 235, 0.18), transparent 32%),
+        radial-gradient(circle at 88% 12%, rgba(124, 58, 237, 0.14), transparent 34%),
+        radial-gradient(circle at 50% 96%, rgba(8, 145, 178, 0.13), transparent 38%),
+        linear-gradient(135deg, #f8fbff 0%, #eef4ff 46%, #f8fafc 100%);
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
 
-        /* 头像高级柔光质感 */
-        .profile-photo {
-            width: 170px;
-            height: 170px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 4px solid #ffffff;
-            box-shadow: 0 10px 25px rgba(103, 118, 142, 0.15);
-            transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
-        }
-        .profile-photo:hover {
-            transform: scale(1.03) translateY(-2px);
-            box-shadow: 0 15px 30px rgba(103, 118, 142, 0.25);
-        }
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: -20%;
+      z-index: -3;
+      pointer-events: none;
+    }
 
-        .bio-text h1 {
-            font-size: 30px;
-            color: #1a2a3a;
-            margin-bottom: 12px;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-        }
+    body::before {
+      background-image:
+        radial-gradient(circle, rgba(37, 99, 235, 0.22) 0 1px, transparent 1.5px),
+        radial-gradient(circle, rgba(8, 145, 178, 0.18) 0 1px, transparent 1.5px),
+        radial-gradient(circle, rgba(124, 58, 237, 0.15) 0 1px, transparent 1.5px);
+      background-size: 72px 72px, 110px 110px, 156px 156px;
+      background-position: 0 0, 24px 38px, 70px 90px;
+      animation: particleDrift 42s linear infinite;
+      opacity: 0.75;
+    }
 
-        .bio-text p {
-            font-size: 15px;
-            color: #5c6b73;
-            margin-bottom: 8px;
-        }
+    body::after {
+      background:
+        conic-gradient(from 180deg at 50% 50%, rgba(37, 99, 235, 0.08), rgba(124, 58, 237, 0.08), rgba(8, 145, 178, 0.08), rgba(37, 99, 235, 0.08));
+      filter: blur(72px);
+      animation: auroraMove 16s ease-in-out infinite alternate;
+      opacity: 0.75;
+    }
 
-        /* 浅色学术标题风格 */
-        h2 {
-            font-size: 21px;
-            color: #1a2a3a;
-            margin: 40px 0 20px 0;
-            padding-left: 14px;
-            border-left: 4px solid #3498db;
-            font-weight: 600;
-        }
+    @keyframes particleDrift {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(120px, -140px, 0); }
+    }
 
-        /* 研究方向莫兰迪色系标签 */
-        .research-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-        .tag {
-            padding: 7px 16px;
-            background: rgba(52, 152, 219, 0.06);
-            border: 1px solid rgba(52, 152, 219, 0.15);
-            border-radius: 30px;
-            color: #2980b9;
-            font-size: 13.5px;
-            font-weight: 500;
-            transition: all 0.3s ease;
-        }
-        .tag:hover {
-            background: rgba(52, 152, 219, 0.12);
-            border-color: rgba(52, 152, 219, 0.3);
-            transform: translateY(-1px);
-        }
+    @keyframes auroraMove {
+      0% { transform: translate3d(-3%, -1%, 0) rotate(0deg) scale(1); }
+      100% { transform: translate3d(3%, 2%, 0) rotate(8deg) scale(1.06); }
+    }
 
-        /* 纯文本内容段落 */
-        .content-text {
-            color: #4a5568;
-            font-size: 15px;
-            text-align: justify;
-        }
+    a {
+      color: var(--blue);
+      text-decoration: none;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
 
-        /* 实验室卡片样式 */
-        .lab-card {
-            padding: 20px;
-            background: rgba(255, 255, 255, 0.5);
-            border: 1px solid rgba(0, 0, 0, 0.04);
-            border-radius: 12px;
-            margin-top: 15px;
-        }
-        .lab-card h3 {
-            font-size: 16px;
-            color: #2c3e50;
-            margin-bottom: 6px;
-        }
+    a:hover {
+      color: #1d4ed8;
+    }
 
-        /* 优雅的链接过渡 */
-        a {
-            color: #3498db;
-            text-decoration: none;
-            font-weight: 500;
-            border-bottom: 1px dashed rgba(52, 152, 219, 0.4);
-            transition: all 0.2s ease;
-        }
-        a:hover {
-            color: #2980b9;
-            border-bottom-style: solid;
-        }
+    .page {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 28px 0 72px;
+    }
 
-        /* 响应式适配 */
-        @media (max-width: 768px) {
-            .header-section { flex-direction: column; text-align: center; gap: 25px; }
-            .container { margin: 20px; padding: 30px; }
-        }
-    </style>
+    .nav {
+      position: sticky;
+      top: 16px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 14px 18px;
+      margin-bottom: 38px;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      background: rgba(255, 255, 255, 0.58);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-radius: 999px;
+      box-shadow: 0 12px 34px rgba(15, 23, 42, 0.08);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 760;
+      letter-spacing: -0.02em;
+      color: #111827;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      color: white;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28);
+      font-size: 14px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-links a {
+      padding: 7px 12px;
+      border-radius: 999px;
+      color: #475467;
+      font-size: 14px;
+      font-weight: 560;
+    }
+
+    .nav-links a:hover {
+      background: rgba(37, 99, 235, 0.08);
+      color: var(--blue);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 28px;
+      align-items: stretch;
+      margin-bottom: 28px;
+    }
+
+    .profile-card,
+    .intro-card,
+    .section-card {
+      position: relative;
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      background: var(--card);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .profile-card::before,
+    .intro-card::before,
+    .section-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.72), transparent 38%);
+      pointer-events: none;
+    }
+
+    .profile-card {
+      padding: 28px;
+      text-align: center;
+    }
+
+    .avatar-wrap {
+      position: relative;
+      width: 176px;
+      height: 176px;
+      margin: 4px auto 22px;
+    }
+
+    .avatar-wrap::before {
+      content: "";
+      position: absolute;
+      inset: -12px;
+      border-radius: 50%;
+      background: conic-gradient(from 90deg, rgba(37, 99, 235, 0.8), rgba(8, 145, 178, 0.55), rgba(124, 58, 237, 0.55), rgba(37, 99, 235, 0.8));
+      filter: blur(14px);
+      opacity: 0.48;
+      animation: glowSpin 10s linear infinite;
+    }
+
+    @keyframes glowSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    .profile-photo {
+      position: relative;
+      width: 176px;
+      height: 176px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.16);
+      background: #fff;
+    }
+
+    .profile-card h1 {
+      font-size: 28px;
+      line-height: 1.18;
+      letter-spacing: -0.04em;
+      margin-bottom: 8px;
+    }
+
+    .english-name {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 18px;
+    }
+
+    .identity {
+      padding: 14px 16px;
+      background: rgba(37, 99, 235, 0.06);
+      border: 1px solid rgba(37, 99, 235, 0.12);
+      border-radius: 18px;
+      color: #344054;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 10px;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(15, 23, 42, 0.05);
+      color: #475467;
+      overflow-wrap: anywhere;
+    }
+
+    .icon {
+      width: 26px;
+      height: 26px;
+      display: inline-grid;
+      place-items: center;
+      flex: 0 0 auto;
+      border-radius: 9px;
+      background: rgba(37, 99, 235, 0.1);
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .intro-card {
+      padding: 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      width: fit-content;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      margin-bottom: 20px;
+      border-radius: 999px;
+      color: #175cd3;
+      background: rgba(37, 99, 235, 0.08);
+      border: 1px solid rgba(37, 99, 235, 0.12);
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    .intro-card h2 {
+      max-width: 720px;
+      font-size: clamp(31px, 5vw, 52px);
+      line-height: 1.06;
+      letter-spacing: -0.06em;
+      margin-bottom: 22px;
+      color: #101828;
+    }
+
+    .gradient-text {
+      background: linear-gradient(120deg, var(--blue), var(--cyan), var(--purple));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .intro-card p {
+      max-width: 760px;
+      color: #475467;
+      font-size: 16px;
+      margin-bottom: 24px;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+
+    .button.primary {
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      color: white;
+      box-shadow: 0 14px 28px rgba(37, 99, 235, 0.22);
+    }
+
+    .button.secondary {
+      background: rgba(255, 255, 255, 0.7);
+      color: #344054;
+      border-color: rgba(15, 23, 42, 0.08);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      margin-top: 28px;
+    }
+
+    .section-card {
+      padding: 30px;
+    }
+
+    .section-card.full {
+      grid-column: 1 / -1;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-title h2 {
+      font-size: 22px;
+      letter-spacing: -0.03em;
+      color: #101828;
+    }
+
+    .section-title span {
+      color: var(--light-muted);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .bio-text {
+      color: #475467;
+      font-size: 15.5px;
+      text-align: justify;
+    }
+
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tag {
+      padding: 9px 13px;
+      border-radius: 999px;
+      color: #175cd3;
+      background: rgba(37, 99, 235, 0.07);
+      border: 1px solid rgba(37, 99, 235, 0.11);
+      font-size: 13.5px;
+      font-weight: 650;
+    }
+
+    .lab-box {
+      padding: 20px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(15, 23, 42, 0.06);
+    }
+
+    .lab-box h3 {
+      font-size: 17px;
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+
+    .lab-box p {
+      color: #667085;
+      font-size: 14.5px;
+    }
+
+    .timeline {
+      position: relative;
+      display: grid;
+      gap: 16px;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 16px 18px 16px 46px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.56);
+      border: 1px solid rgba(15, 23, 42, 0.06);
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: 18px;
+      top: 23px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--blue);
+      box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.1);
+    }
+
+    .timeline-date {
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 760;
+      margin-bottom: 4px;
+    }
+
+    .timeline-item p {
+      color: #475467;
+      font-size: 14.5px;
+    }
+
+    .paper-list,
+    .project-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .paper,
+    .project {
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.58);
+      border: 1px solid rgba(15, 23, 42, 0.06);
+    }
+
+    .paper h3,
+    .project h3 {
+      font-size: 16px;
+      line-height: 1.48;
+      margin-bottom: 7px;
+      color: #1d2939;
+    }
+
+    .paper p,
+    .project p {
+      color: #667085;
+      font-size: 14.5px;
+    }
+
+    .placeholder {
+      color: #98a2b3;
+      font-style: italic;
+    }
+
+    footer {
+      margin-top: 34px;
+      text-align: center;
+      color: #667085;
+      font-size: 13.5px;
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .intro-card {
+        padding: 34px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        width: min(100% - 24px, 1120px);
+        padding-top: 14px;
+      }
+
+      .nav {
+        position: static;
+        align-items: flex-start;
+        border-radius: 24px;
+        flex-direction: column;
+      }
+
+      .nav-links {
+        justify-content: flex-start;
+      }
+
+      .profile-card,
+      .intro-card,
+      .section-card {
+        border-radius: 22px;
+      }
+
+      .intro-card,
+      .section-card,
+      .profile-card {
+        padding: 24px;
+      }
+
+      .avatar-wrap,
+      .profile-photo {
+        width: 148px;
+        height: 148px;
+      }
+
+      .section-title {
+        display: block;
+      }
+
+      .section-title span {
+        display: block;
+        margin-top: 4px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
 </head>
 <body>
+  <main class="page">
+    <nav class="nav" aria-label="主导航">
+      <a class="brand" href="#top" aria-label="返回首页">
+        <span class="brand-mark">TH</span>
+        <span>Tengyu Hou</span>
+      </a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#lab">Lab</a>
+        <a href="#news">News</a>
+        <a href="#publications">Publications</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
 
-    <div id="particles-js"></div>
+    <section class="hero" id="top">
+      <aside class="profile-card" id="contact">
+        <div class="avatar-wrap">
+          <img src="me.jpg" alt="侯腾宇的照片" class="profile-photo" />
+        </div>
+        <h1>侯腾宇</h1>
+        <div class="english-name">Tengyu Hou</div>
+        <div class="identity">
+          <strong>计算机科学硕士研究生</strong><br />
+          南开大学 · Nankai University
+        </div>
+        <div class="contact-list">
+          <div class="contact-item">
+            <span class="icon">@</span>
+            <a href="mailto:tengyuhou@163.com">tengyuhou@163.com</a>
+          </div>
+          <div class="contact-item">
+            <span class="icon">GH</span>
+            <a href="https://github.com/ziyu-lab" target="_blank" rel="noreferrer">github.com/ziyu-lab</a>
+          </div>
+          <div class="contact-item">
+            <span class="icon">AI</span>
+            <span>Computer Vision · Deep Learning</span>
+          </div>
+        </div>
+      </aside>
 
-    <div class="container">
-        
-        <header class="header-section">
-            <img src="me.jpg" alt="侯腾宇的照片" class="profile-photo">
-            
-            <div class="bio-text">
-                <h1>侯腾宇 (Tengyu Hou)</h1>
-                <p><strong>计算机科学硕士 (Master Candidate in Computer Science)</strong></p>
-                <p>南开大学 (Nankai University)</p>
-                <p>Email: tengyuhou@163.com · <a href="https://github.com/ziyu-lab" target="_blank">GitHub</a></p>
-            </div>
-        </header>
+      <section class="intro-card">
+        <div class="eyebrow">Master Candidate · Computer Science</div>
+        <h2>Exploring <span class="gradient-text">visual intelligence</span>, image generation, and world models.</h2>
+        <p>
+          我是南开大学计算机科学专业的硕士研究生，研究兴趣集中在人工智能与计算机视觉方向，关注机器如何理解、重构与生成视觉世界。目前正在进行相关课题的深入研究与实验验证。
+        </p>
+        <div class="cta-row">
+          <a class="button primary" href="#research">View Research</a>
+          <a class="button secondary" href="https://github.com/ziyu-lab" target="_blank" rel="noreferrer">GitHub Profile</a>
+        </div>
+      </section>
+    </section>
 
-        <section>
-            <h2>个人简介 (Biography)</h2>
-            <p class="content-text">
-                我是南开大学计算机科学专业的硕士研究生。我的研究兴趣主要集中在人工智能的前沿领域，致力于探索如何让机器更好地理解和重构视觉世界。目前正在进行相关课题的深入研究与实验验证。
-            </p>
-        </section>
+    <section class="grid">
+      <section class="section-card" id="about">
+        <div class="section-title">
+          <h2>个人简介</h2>
+          <span>Biography</span>
+        </div>
+        <p class="bio-text">
+          我是南开大学计算机科学专业的硕士研究生。我的研究兴趣主要集中在人工智能的前沿领域，致力于探索如何让机器更好地理解和重构视觉世界。目前正在进行相关课题的深入研究与实验验证。
+        </p>
+      </section>
 
-        <section>
-            <h2>研究方向 (Research Interests)</h2>
-            <div class="research-tags">
-                <span class="tag">计算机视觉 (Computer Vision)</span>
-                <span class="tag">图像修复与生成 (Image Restoration / Generation)</span>
-                <span class="tag">世界模型 (World Models)</span>
-                <span class="tag">深度学习 (Deep Learning)</span>
-            </div>
-        </section>
+      <section class="section-card" id="research">
+        <div class="section-title">
+          <h2>研究方向</h2>
+          <span>Research Interests</span>
+        </div>
+        <div class="tag-cloud">
+          <span class="tag">计算机视觉</span>
+          <span class="tag">Computer Vision</span>
+          <span class="tag">图像修复与生成</span>
+          <span class="tag">Image Restoration / Generation</span>
+          <span class="tag">世界模型</span>
+          <span class="tag">World Models</span>
+          <span class="tag">深度学习</span>
+          <span class="tag">Deep Learning</span>
+        </div>
+      </section>
 
-        <section>
-            <h2>所属实验室 (Laboratory)</h2>
-            <div class="lab-card">
-                <h3><a href="https://your-lab-link.com" target="_blank">媒体计算与智能学习实验室 (Media Computing and Intelligent Learning Lab)</a></h3>
-                <p class="content-text" style="font-size: 14px; color: #718096; margin-top: 5px;">
-                    我们致力于计算机视觉、多媒体计算以及深度学习算法的创新与应用研究。
-                </p>
-            </div>
-        </section>
+      <section class="section-card" id="lab">
+        <div class="section-title">
+          <h2>所属实验室</h2>
+          <span>Laboratory</span>
+        </div>
+        <div class="lab-box">
+          <h3><a href="https://your-lab-link.com" target="_blank" rel="noreferrer">媒体计算与智能学习实验室</a></h3>
+          <p>Media Computing and Intelligent Learning Lab</p>
+          <p style="margin-top: 10px;">我们致力于计算机视觉、多媒体计算以及深度学习算法的创新与应用研究。</p>
+        </div>
+      </section>
 
-        <section>
-            <h2>近期动态 (News)</h2>
-            <p class="content-text">
-                [2026.09] 加入南开大学密码与网络安全学院攻读硕士学位。
-            </p>
-        </section>
+      <section class="section-card" id="news">
+        <div class="section-title">
+          <h2>近期动态</h2>
+          <span>News</span>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-date">2026.09</div>
+            <p>加入南开大学密码与网络安全学院攻读硕士学位。</p>
+          </div>
+        </div>
+      </section>
 
-    </div>
+      <section class="section-card full" id="publications">
+        <div class="section-title">
+          <h2>论文与项目</h2>
+          <span>Publications & Projects</span>
+        </div>
+        <div class="paper-list">
+          <article class="paper">
+            <h3>Publications</h3>
+            <p class="placeholder">论文列表可在后续发表后补充。建议格式：作者，论文标题，会议/期刊，年份，代码/项目链接。</p>
+          </article>
+          <article class="project">
+            <h3>Selected Projects</h3>
+            <p class="placeholder">项目经历可放置代表性科研项目、课程项目或开源项目，例如图像修复、生成模型、世界模型相关实验。</p>
+          </article>
+        </div>
+      </section>
+    </section>
 
-    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
-    
-    <script>
-        particlesJS("particles-js", {
-            "particles": {
-                "number": { "value": 100, "density": { "enable": true, "value_area": 800 } },
-                "color": { "value": "#95a5a6" }, /* 优雅的灰银色颗粒 */
-                "shape": { "type": "circle" },
-                "opacity": { 
-                    "value": 0.4, 
-                    "random": true, /* 开启随机透明度产生微弱闪烁感 */
-                    "anim": { "enable": true, "speed": 1, "opacity_min": 0.1, "sync": false } 
-                },
-                "size": { 
-                    "value": 2, /* 减小尺寸，营造细腻的沙粒/微粒感 */
-                    "random": true, 
-                    "anim": { "enable": false } 
-                },
-                "line_linked": { 
-                    "enable": false /* 彻底关闭连线，保留纯粹的独立悬浮微粒 */
-                },
-                "move": {
-                    "enable": true,
-                    "speed": 0.6, /* 降低移动速度，让背景静谧高级不晃眼 */
-                    "direction": "none",
-                    "random": true,
-                    "straight": false,
-                    "out_mode": "out",
-                    "bounce": false
-                }
-            },
-            "interactivity": {
-                "detect_on": "canvas",
-                "events": {
-                    "onhover": { "enable": true, "mode": "bubble" }, /* 鼠标悬浮时微粒放大互动 */
-                    "onclick": { "enable": true, "mode": "push" }
-                },
-                "modes": {
-                    "bubble": { "distance": 100, "size": 4, "duration": 2, "opacity": 0.7, "speed": 3 },
-                    "push": { "particles_nb": 4 }
-                }
-            },
-            "retina_detect": true
-        });
-    </script>
+    <footer>
+      © 2026 Tengyu Hou. Built with clean HTML/CSS for GitHub Pages.
+    </footer>
+  </main>
 </body>
 </html>
